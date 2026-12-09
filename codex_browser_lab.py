@@ -257,6 +257,13 @@ def browser_service_files() -> list[Path]:
         root = plugin_cache() / name
         if root.exists():
             files.extend(sorted(root.glob("*/scripts/browser-service.mjs")))
+    # Codex 26.1201 serves the bundled plugin from a staged marketplace under
+    # ~/.codex/.tmp instead of (or in addition to) the plugin cache.
+    marketplace = (
+        codex_home() / ".tmp" / "bundled-marketplaces" / "openai-bundled" / "plugins"
+    )
+    if marketplace.exists():
+        files.extend(sorted(marketplace.glob("*/scripts/browser-service.mjs")))
     files.extend(runtime_browser_service_files())
     return files
 
