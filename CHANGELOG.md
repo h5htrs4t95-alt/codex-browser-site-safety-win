@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.2 — 2026-12-15
+
+- Support Codex Desktop `26.1201+`, verified on `26.1212.2500.0` (plugin
+  `26.1212.21740`): Codex now serves the bundled plugin from a staged
+  marketplace under `~/.codex/.tmp/bundled-marketplaces/openai-bundled/plugins/`;
+  the patcher now also patches the staged `scripts/browser-service.mjs` copies
+  in addition to the plugin cache and `cua_node` runtime copies.
+
 ## v1.0.1 — 2026-11-11
 
 - Support Codex Desktop `26.1103.4239.0` (plugin `26.1103.32239`, runtime
